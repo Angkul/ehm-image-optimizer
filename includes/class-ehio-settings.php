@@ -55,6 +55,9 @@ class EHIO_Settings {
 			// Sizes smaller than this on their longer side get no copies (0 = convert every size).
 			'min_size'     => 0,
 			'auto_convert' => true,
+			// Replace new uploads with a web-size version (EHIO_Shrink). Off: the upload is never touched.
+			'shrink'       => false,
+			'shrink_max'   => 2000,
 			// Extra folders scanned by Bulk optimization ('uploads' = files in uploads
 			// that are not Media Library items, e.g. Elementor thumbnails).
 			'dirs'         => array(),
@@ -200,6 +203,8 @@ class EHIO_Settings {
 			'max_height'   => min( 20000, max( 0, (int) ( $input['max_height'] ?? 0 ) ) ),
 			'min_size'     => in_array( (int) ( $input['min_size'] ?? 0 ), self::MIN_SIZES, true ) ? (int) $input['min_size'] : 0,
 			'auto_convert' => ! empty( $input['auto_convert'] ),
+			'shrink'       => ! empty( $input['shrink'] ),
+			'shrink_max'   => in_array( (int) ( $input['shrink_max'] ?? 2000 ), EHIO_Shrink::LIMITS, true ) ? (int) ( $input['shrink_max'] ?? 2000 ) : 2000,
 			'dirs'         => $dirs,
 		);
 	}

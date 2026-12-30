@@ -3,7 +3,7 @@
  * Plugin Name:       EHM Image Optimizer
  * Plugin URI:        https://www.ehowme.com/ehm-image-optimizer/
  * Description:       Faster pages with lighter images: eHowMe serves WebP and AVIF versions automatically, no URL changes needed.
- * Version:           1.1.2
+ * Version:           1.2.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            eHowMe
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'EHIO_VERSION', '1.1.2' );
+define( 'EHIO_VERSION', '1.2.0' );
 define( 'EHIO_FILE', __FILE__ );
 define( 'EHIO_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -22,6 +22,7 @@ require_once EHIO_DIR . 'includes/class-ehio-settings.php';
 require_once EHIO_DIR . 'includes/class-ehio-paths.php';
 require_once EHIO_DIR . 'includes/class-ehio-queue.php';
 require_once EHIO_DIR . 'includes/class-ehio-files.php';
+require_once EHIO_DIR . 'includes/class-ehio-shrink.php';
 require_once EHIO_DIR . 'includes/class-ehio-import.php';
 require_once EHIO_DIR . 'includes/class-ehio-auth.php';
 require_once EHIO_DIR . 'includes/class-ehio-rest.php';
@@ -63,6 +64,7 @@ function ehio_deactivate() {
 }
 
 EHIO_Queue::init();
+EHIO_Shrink::init();
 EHIO_Rest::init();
 EHIO_Cleanup::init();
 

@@ -126,6 +126,11 @@ class EHIO_Rest {
 						'type'    => 'integer',
 						'default' => 0,
 					),
+					// 1.2.0+: 'ok' when the upload was read and shrunk (or found fine), so it may be dropped.
+					'shrink'   => array(
+						'type'    => 'string',
+						'default' => '',
+					),
 				),
 			)
 		);
@@ -172,11 +177,11 @@ class EHIO_Rest {
 	}
 
 	/** Workers before 1.0.0 parse job ids as integers, so they only get Media Library jobs. */
-	private static function worker_handles_files( WP_REST_Request $request ) {
+	private static function worker_at_least( WP_REST_Request $request, $version ) {
 		if ( ! preg_match( '#ehio-worker/(\d+\.\d+\.\d+)#', (string) $request->get_header( 'user_agent' ), $m ) ) {
 			return false;
 		}
-		return version_compare( $m[1], '1.0.0', '>=' );
+		return version_compare( $m[1], $version, '>=' );
 	}
 
 	public static function queue( WP_REST_Request $request ) {
@@ -184,12 +189,19 @@ class EHIO_Rest {
 		$limit    = (int) $request['limit'];
 		$items    = array();
 		foreach ( EHIO_Queue::claim( $limit ) as $id ) {
-			$items[] = array(
-				'id'    => (string) $id,
-				'files' => array_values( EHIO_Paths::attachment_files( $id ) ),
-			);
+			$files  = EHIO_Paths::attachment_files( $id );
+			$item   = array( 'id' => (string) $id );
+			$shrink = self::worker_at_least( $request, EHIO_Shrink::MIN_WORKER ) ? EHIO_Shrink::job( $id, $files ) : null;
+			if ( $shrink ) {
+				$item['shrink'] = $shrink;
+				if ( $shrink['raw'] !== $shrink['rel'] ) {
+					unset( $files[ $shrink['raw'] ] ); // About to be deleted: no copies of it.
+				}
+			}
+			$item['files'] = array_values( $files );
+			$items[]       = $item;
 		}
-		if ( count( $items ) < $limit && self::worker_handles_files( $request ) ) {
+		if ( count( $items ) < $limit && self::worker_at_least( $request, '1.0.0' ) ) {
 			$items = array_merge( $items, EHIO_Files::claim( $limit - count( $items ) ) );
 		}
 		return rest_ensure_response(
@@ -260,15 +272,20 @@ class EHIO_Rest {
 				'rel'    => $rel,
 				'format' => $format,
 			);
-			if ( ! in_array( $format, EHIO_Settings::FORMATS, true ) ) {
+			$original = $format === 'original' && ctype_digit( $id ); // A lighter main file, see EHIO_Shrink.
+			if ( ! $original && ! in_array( $format, EHIO_Settings::FORMATS, true ) ) {
 				$result['state'] = 'bad_format';
 			} elseif ( ! $upload || ! empty( $upload['error'] ) || empty( $upload['tmp_name'] ) || ! is_uploaded_file( $upload['tmp_name'] ) ) {
 				$result['state'] = 'missing';
 			} elseif ( ! hash_equals( strtolower( (string) ( $entry['sha256'] ?? '' ) ), hash_file( 'sha256', $upload['tmp_name'] ) ) ) {
 				$result['state'] = 'bad_hash';
 			} else {
-				$target = self::target( $id, $rel, $format );
-				$stored = is_wp_error( $target ) ? $target : self::store( $upload['tmp_name'], $target['dest'], $target['bytes'], $format );
+				if ( $original ) {
+					$stored = EHIO_Shrink::store( (int) $id, $rel, $upload['tmp_name'] );
+				} else {
+					$target = self::target( $id, $rel, $format );
+					$stored = is_wp_error( $target ) ? $target : self::store( $upload['tmp_name'], $target['dest'], $target['bytes'], $format );
+				}
 				if ( is_wp_error( $stored ) ) {
 					$result['state'] = $stored->get_error_code() === 'ehio_not_smaller' || $stored->get_error_code() === 'ehio_format_not_wanted' ? 'not_smaller' : $stored->get_error_code();
 					if ( $stored->get_error_code() === 'ehio_excluded' || $stored->get_error_code() === 'ehio_not_found' ) {
@@ -286,7 +303,7 @@ class EHIO_Rest {
 			'results' => $out,
 		);
 		if ( $request['status'] ) {
-			$response['state'] = self::finish_job( $id, (string) $request['status'], (string) $request['message'], (int) $request['saved'] );
+			$response['state'] = self::finish_job( $id, (string) $request['status'], (string) $request['message'], (int) $request['saved'], $request['shrink'] === 'ok' );
 		}
 		return rest_ensure_response( $response );
 	}
@@ -355,13 +372,16 @@ class EHIO_Rest {
 	}
 
 	/** Shared by /complete and /results. */
-	private static function finish_job( $id, $status, $message, $saved ) {
+	private static function finish_job( $id, $status, $message, $saved, $shrunk = false ) {
 		$message = sanitize_text_field( substr( $message, 0, 300 ) );
 		if ( strpos( $id, 'f' ) === 0 ) {
 			return EHIO_Files::complete( (int) substr( $id, 1 ), $status, $message );
 		}
 		if ( get_post_type( (int) $id ) !== 'attachment' ) {
 			return 'gone';
+		}
+		if ( $status === 'done' ) {
+			EHIO_Shrink::finalize( (int) $id, $shrunk );
 		}
 		return EHIO_Queue::complete( (int) $id, $status, $message, $saved );
 	}

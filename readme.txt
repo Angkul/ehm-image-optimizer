@@ -4,7 +4,7 @@ Tags: webp, avif, image optimization, performance
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.2.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,7 +19,8 @@ Thai manual with screenshots: https://www.ehowme.com/ehm-image-optimizer/docs/
 **Features**
 
 * AVIF and WebP copies of JPEG and PNG, and AVIF copies of WebP uploads
-* Originals are never changed. Turn the plugin off and the site serves them again
+* Originals are not changed unless you switch on Shrink originals. Turn the plugin off and the site serves them again
+* Optional: replace new camera-size uploads with a web-size version (off by default)
 * No URL changes, so Elementor CSS backgrounds are covered too
 * Conversion runs on the eHowMe worker server, not on your hosting
 * New uploads are converted automatically, or in bulk when you choose
@@ -79,6 +80,8 @@ Yes. Deactivate it but do not delete it, import its copies under Media → Image
   Copies of folder images go to wp-content/uploads-optimized/@<folder>/.
 * Maximum image size: scales large images down in the copies (originals untouched).
 * New images: convert automatically after upload, or wait for bulk optimization.
+* Shrink originals (off by default): new uploads are replaced with a version of at most
+  1600, 2000 or 2560 px. The full-size file is deleted and cannot be restored.
 * Advanced: CDN that varies by Accept (Cloudflare Pro+ "Vary for Images", BunnyCDN).
 
 == Switching from Converter for Media ==
@@ -187,6 +190,10 @@ The GitHub Action builds ehm-image-optimizer.zip and attaches it to the release.
 It refuses to build when the tag and the version numbers in the files disagree.
 
 == Changelog ==
+
+= 1.2.0 =
+* New option Shrink originals (off by default): new uploads are replaced with a web-size version of at most 1600, 2000 or 2560 px, made by the worker. The full-size file is deleted once the replacement is in place. Images already in the library are not touched.
+* The Media Library shows how much each upload was shrunk.
 
 = 1.1.2 =
 * Renamed from eHowMe Image Optimizer to EHM Image Optimizer. Settings, the connection and converted images stay as they are.

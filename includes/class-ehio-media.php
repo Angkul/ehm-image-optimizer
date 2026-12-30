@@ -193,6 +193,11 @@ class EHIO_Media {
 			$html .= self::details( $report );
 		}
 
+		$shrunk = EHIO_Shrink::result( $attachment_id );
+		if ( $shrunk ) {
+			$html .= '<div class="ehio-line ehio-muted">' . esc_html( 'Original shrunk: ' . size_format( $shrunk[0], 1 ) . ' → ' . size_format( $shrunk[1], 1 ) ) . '</div>';
+		}
+
 		if ( $message !== '' && ( $status !== 'done' || ! $report['files_with_copies'] ) ) {
 			$html .= '<div class="ehio-line ehio-muted">' . esc_html( $message ) . '</div>';
 		}

@@ -625,6 +625,19 @@ class EHIO_Admin {
 				</div>
 			</div>
 
+			<div class="ehio-field">
+				<div class="ehio-label"><h3>Shrink originals</h3><p>For sites where people upload photos straight from a camera or phone. Saves disk space, and browsers without AVIF/WebP get a light file too.</p></div>
+				<div class="ehio-control">
+					<label class="ehio-switch"><input type="checkbox" name="ehio[shrink]" value="1" <?php checked( ! empty( $s['shrink'] ) ); ?>><span></span>Replace new uploads with a web-size version</label>
+					<p><select name="ehio[shrink_max]" aria-label="Longest side">
+						<?php foreach ( EHIO_Shrink::LIMITS as $px ) : ?>
+							<option value="<?php echo (int) $px; ?>" <?php selected( (int) $s['shrink_max'], $px ); ?>><?php echo esc_html( 'Longest side ' . number_format_i18n( $px ) . ' px' . ( $px === 2000 ? ' (recommended)' : '' ) ); ?></option>
+						<?php endforeach; ?>
+					</select></p>
+					<p class="ehio-hint"><strong>The full-size upload is deleted and cannot be restored from this site.</strong> Keep your own copy if you may need it for print. Only images uploaded while this is on are shrunk; images already in the library are not touched.</p>
+				</div>
+			</div>
+
 
 			<div class="ehio-card-foot"><button type="submit" class="button button-primary">Save settings</button></div>
 		</form>
