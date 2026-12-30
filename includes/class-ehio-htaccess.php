@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class EHIO_Htaccess {
 
-	const MARKER     = 'eHowMe Image Optimizer';
+	const MARKER     = 'eHowMe Image Optimizer'; // Finds the blocks already on installed sites: not renamed with the plugin.
 	const OLD_MARKER = 'EHOWME Image Optimizer'; // Before 1.0.0; removed on write.
 
 	private static function load_wp_helpers() {

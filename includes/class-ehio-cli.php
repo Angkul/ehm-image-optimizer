@@ -2,7 +2,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Manage the eHowMe Image Optimizer queue.
+ * Manage the EHM Image Optimizer queue.
  */
 class EHIO_CLI {
 

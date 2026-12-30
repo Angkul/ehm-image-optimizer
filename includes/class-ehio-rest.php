@@ -33,7 +33,7 @@ class EHIO_Rest {
 	 */
 	public static function no_cache_early( $result, $server, $request ) {
 		if ( self::is_ours( $request ) ) {
-			do_action( 'litespeed_control_set_nocache', 'eHowMe Image Optimizer API' ); // LiteSpeed Cache.
+			do_action( 'litespeed_control_set_nocache', 'EHM Image Optimizer API' ); // LiteSpeed Cache.
 			if ( ! defined( 'DONOTCACHEPAGE' ) ) {
 				define( 'DONOTCACHEPAGE', true ); // WP Rocket, W3TC, WP Super Cache and others.
 			}

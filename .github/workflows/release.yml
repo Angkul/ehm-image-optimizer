@@ -38,11 +38,16 @@ jobs:
                    --exclude='Thumbs.db' \
                    --exclude='.DS_Store' \
                    ./ build/ehowme-image-optimizer/
-          cd build && zip -qr ../ehowme-image-optimizer.zip ehowme-image-optimizer
-          unzip -l ../ehowme-image-optimizer.zip | tail -1
+          # The folder inside keeps its old name: WordPress finds an installed plugin by it.
+          cd build && zip -qr ../ehm-image-optimizer.zip ehowme-image-optimizer
+          # Same file under the old name, for sites on 1.1.1 or older and the worker dashboard.
+          cp ../ehm-image-optimizer.zip ../ehowme-image-optimizer.zip
+          unzip -l ../ehm-image-optimizer.zip | tail -1
 
       - name: Upload ZIP to Release
         uses: softprops/action-gh-release@v2
         with:
-          files: ehowme-image-optimizer.zip
+          files: |
+            ehm-image-optimizer.zip
+            ehowme-image-optimizer.zip
           generate_release_notes: true

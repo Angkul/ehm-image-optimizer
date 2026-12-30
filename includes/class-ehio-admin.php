@@ -18,7 +18,7 @@ class EHIO_Admin {
 	}
 
 	public static function menu() {
-		add_media_page( 'eHowMe Image Optimizer', 'Image Optimizer', 'manage_options', self::SLUG, array( __CLASS__, 'render' ) );
+		add_media_page( 'EHM Image Optimizer', 'Image Optimizer', 'manage_options', self::SLUG, array( __CLASS__, 'render' ) );
 	}
 
 	public static function links( $links ) {
@@ -30,7 +30,7 @@ class EHIO_Admin {
 	public static function row_meta( $meta, $file ) {
 		if ( $file === plugin_basename( EHIO_FILE ) ) {
 			$meta[] = '<a href="' . esc_url( self::page_url() ) . '#ehio-bulk">Bulk optimization</a>';
-			$meta[] = '<a href="https://www.ehowme.com/ehowme-image-optimizer/docs/" target="_blank" rel="noopener">คู่มือ</a>';
+			$meta[] = '<a href="https://www.ehowme.com/ehm-image-optimizer/docs/" target="_blank" rel="noopener">คู่มือ</a>';
 		}
 		return $meta;
 	}
@@ -51,7 +51,7 @@ class EHIO_Admin {
 		}
 		if ( ! EHIO_Settings::has_token() ) {
 			printf(
-				'<div class="notice notice-warning"><p>eHowMe Image Optimizer is not connected, so images are not converted. <a href="%s">Add the access token</a>.</p></div>',
+				'<div class="notice notice-warning"><p>EHM Image Optimizer is not connected, so images are not converted. <a href="%s">Add the access token</a>.</p></div>',
 				esc_url( self::page_url() )
 			);
 		}
@@ -306,7 +306,7 @@ class EHIO_Admin {
 				<div class="ehio-brand">
 					<img class="ehio-mark" src="<?php echo esc_url( plugins_url( 'assets/icon-128.png', EHIO_FILE ) ); ?>" width="56" height="56" alt="">
 					<div>
-						<h1 class="ehio-title">eHowMe Image Optimizer</h1>
+						<h1 class="ehio-title">EHM Image Optimizer</h1>
 						<div class="ehio-sub">by <a href="https://www.ehowme.com/" target="_blank" rel="noopener">eHowMe</a> · v<?php echo esc_html( EHIO_VERSION ); ?></div>
 					</div>
 				</div>
@@ -691,7 +691,7 @@ class EHIO_Admin {
 					<p>The worker calls <code>/wp-json/ehio/</code> and downloads originals with <code>?ehio=src</code>. Every API request is signed, and unsigned requests are rejected, so letting these two paths through your firewall is safe.</p>
 					<h4>Cloudflare</h4>
 					<ol>
-						<li>Security → WAF → Custom rules → <strong>Create rule</strong>, name it "eHowMe Image Optimizer".</li>
+						<li>Security → WAF → Custom rules → <strong>Create rule</strong>, name it "EHM Image Optimizer".</li>
 						<li>Choose <strong>Edit expression</strong> and paste:
 							<textarea readonly rows="2" class="widefat code" onclick="this.select()">(starts_with(http.request.uri.path, "/wp-json/ehio/")) or (http.request.uri.query contains "rest_route=/ehio/") or (http.request.uri.query contains "ehio=src")</textarea></li>
 						<li>Action <strong>Skip</strong>, tick every option it offers (remaining custom rules, rate limiting, managed rules, and Super Bot Fight Mode on paid plans), then <strong>Deploy</strong>.</li>

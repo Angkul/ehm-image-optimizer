@@ -4,15 +4,15 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Updates from GitHub Releases (Plugin Update Checker by Yahnis Elsts, lib/).
  *
- * Every tag vX.Y.Z pushed to the repository builds ehowme-image-optimizer.zip
+ * Every tag vX.Y.Z pushed to the repository builds ehm-image-optimizer.zip
  * (.github/workflows/release.yml) and attaches it to the release; WordPress then
  * offers the update on Dashboard > Updates and Plugins like any other plugin.
  * Only that zip is installed, never GitHub's source archive.
  */
 class EHIO_Updater {
 
-	const REPOSITORY = 'https://github.com/Angkul/ehowme-image-optimizer/';
-	const SLUG       = 'ehowme-image-optimizer';
+	const REPOSITORY = 'https://github.com/Angkul/ehm-image-optimizer/';
+	const SLUG       = 'ehowme-image-optimizer'; // The installed folder: not renamed with the plugin.
 
 	public static function init() {
 		$library = EHIO_DIR . 'lib/plugin-update-checker/plugin-update-checker.php';
@@ -23,7 +23,7 @@ class EHIO_Updater {
 
 		$checker = \YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker( self::REPOSITORY, EHIO_FILE, self::SLUG );
 		$checker->getVcsApi()->enableReleaseAssets(
-			'/^ehowme-image-optimizer\.zip$/i',
+			'/^ehm-image-optimizer\.zip$/i',
 			\YahnisElsts\PluginUpdateChecker\v5p7\Vcs\Api::REQUIRE_RELEASE_ASSETS
 		);
 

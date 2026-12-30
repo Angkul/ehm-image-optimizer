@@ -1,10 +1,10 @@
-=== eHowMe Image Optimizer ===
+=== EHM Image Optimizer ===
 Contributors: angkul
 Tags: webp, avif, image optimization, performance
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,9 +12,9 @@ Serves AVIF/WebP versions of your images. Originals and image URLs stay the same
 
 == Description ==
 
-eHowMe Image Optimizer makes the images on a WordPress site lighter. Each browser gets the smallest format it supports: AVIF, then WebP, then the original.
+EHM Image Optimizer (formerly eHowMe Image Optimizer) makes the images on a WordPress site lighter. Each browser gets the smallest format it supports: AVIF, then WebP, then the original.
 
-Thai manual with screenshots: https://www.ehowme.com/ehowme-image-optimizer/docs/
+Thai manual with screenshots: https://www.ehowme.com/ehm-image-optimizer/docs/
 
 **Features**
 
@@ -175,18 +175,24 @@ wp ehio config --formats=avif,webp --quality-webp=80 --quality-avif=50
 
 == Updates ==
 
-Updates come from GitHub Releases (https://github.com/Angkul/ehowme-image-optimizer).
+Updates come from GitHub Releases (https://github.com/Angkul/ehm-image-optimizer).
 WordPress shows them on Dashboard > Updates and Plugins; visiting Dashboard > Updates checks right away.
 
 To release: raise the version in ehowme-image-optimizer.php (header and EHIO_VERSION) and
 "Stable tag" here, add a changelog entry, commit, then push a tag with the same number:
 
-    git tag v1.1.1 && git push origin main --tags
+    git tag v1.1.2 && git push origin main --tags
 
-The GitHub Action builds ehowme-image-optimizer.zip and attaches it to the release.
+The GitHub Action builds ehm-image-optimizer.zip and attaches it to the release, with a copy
+under the old name ehowme-image-optimizer.zip: sites on 1.1.1 or older and the worker
+dashboard look for that name.
 It refuses to build when the tag and the version numbers in the files disagree.
 
 == Changelog ==
+
+= 1.1.2 =
+* Renamed from eHowMe Image Optimizer to EHM Image Optimizer. Settings, the connection and converted images stay as they are, and so does the plugin folder. The download is now ehm-image-optimizer.zip.
+* New banner with the new name, and links to the new manual address.
 
 = 1.1.1 =
 * Full details window: description, installation, FAQ, screenshots and banner.
