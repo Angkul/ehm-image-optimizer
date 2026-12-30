@@ -169,7 +169,7 @@ class EHIO_Admin {
 		if ( strpos( $code, 'bulk:' ) === 0 ) {
 			$n = (int) substr( $code, 5 );
 			return $n
-				? array( 'success', sprintf( _n( '%d image sent to the worker. You can leave this page; conversion continues in the background.', '%d images sent to the worker. You can leave this page; conversion continues in the background.', $n, 'ehowme-image-optimizer' ), $n ) )
+				? array( 'success', sprintf( _n( '%d image sent to the worker. You can leave this page; conversion continues in the background.', '%d images sent to the worker. You can leave this page; conversion continues in the background.', $n, 'ehm-image-optimizer' ), $n ) )
 				: array( 'info', 'Everything is already optimized. Turn on "Convert optimized images again" to redo them with the current settings.' );
 		}
 		if ( $code === 'import_done' ) {
@@ -191,7 +191,7 @@ class EHIO_Admin {
 		if ( strpos( $code, 'stopped:' ) === 0 ) {
 			$n = (int) substr( $code, 8 );
 			return $n
-				? array( 'success', sprintf( _n( 'Stopped. %d image was taken out of the queue. Images already being converted finish; press Start bulk optimization to continue later.', 'Stopped. %d images were taken out of the queue. Images already being converted finish; press Start bulk optimization to continue later.', $n, 'ehowme-image-optimizer' ), $n ) )
+				? array( 'success', sprintf( _n( 'Stopped. %d image was taken out of the queue. Images already being converted finish; press Start bulk optimization to continue later.', 'Stopped. %d images were taken out of the queue. Images already being converted finish; press Start bulk optimization to continue later.', $n, 'ehm-image-optimizer' ), $n ) )
 				: array( 'info', 'Nothing was waiting in the queue.' );
 		}
 		if ( strpos( $code, 'pruned:' ) === 0 ) {
@@ -588,7 +588,7 @@ class EHIO_Admin {
 					<?php foreach ( $dirs as $root => $label ) : ?>
 						<label><input type="checkbox" name="ehio[dirs][]" value="<?php echo esc_attr( $root ); ?>" <?php checked( in_array( $root, $s['dirs'], true ) ); ?>>
 							<span><strong><?php echo esc_html( $label ); ?></strong><code>wp-content/<?php echo esc_html( $root ); ?></code>
-							<em><?php echo esc_html( $descs[ $root ] ?? '' ); ?><?php echo isset( $scan['counts'][ $root ] ) ? ' ' . esc_html( sprintf( _n( '%s image found in the last scan.', '%s images found in the last scan.', (int) $scan['counts'][ $root ], 'ehowme-image-optimizer' ), number_format_i18n( $scan['counts'][ $root ] ) ) ) : ''; ?></em></span></label>
+							<em><?php echo esc_html( $descs[ $root ] ?? '' ); ?><?php echo isset( $scan['counts'][ $root ] ) ? ' ' . esc_html( sprintf( _n( '%s image found in the last scan.', '%s images found in the last scan.', (int) $scan['counts'][ $root ], 'ehm-image-optimizer' ), number_format_i18n( $scan['counts'][ $root ] ) ) ) : ''; ?></em></span></label>
 					<?php endforeach; ?>
 				</div>
 			</div>
@@ -640,7 +640,7 @@ class EHIO_Admin {
 				<span class="dashicons dashicons-controls-pause"></span>
 				<div>
 					<h2>The worker is paused for this site</h2>
-					<p><?php echo esc_html( sprintf( _n( '%s image is waiting. It is converted once the site is resumed in the worker dashboard.', '%s images are waiting. They are converted once the site is resumed in the worker dashboard.', $p['queue'], 'ehowme-image-optimizer' ), number_format_i18n( $p['queue'] ) ) ); ?></p>
+					<p><?php echo esc_html( sprintf( _n( '%s image is waiting. It is converted once the site is resumed in the worker dashboard.', '%s images are waiting. They are converted once the site is resumed in the worker dashboard.', $p['queue'], 'ehm-image-optimizer' ), number_format_i18n( $p['queue'] ) ) ); ?></p>
 				</div>
 			</section>
 			<?php

@@ -124,7 +124,7 @@ class EHIO_Media {
 		);
 		if ( ! empty( $map[ $status ] ) ) {
 			$folder = ' ' . sprintf(
-				_n( '%s more image from other folders (themes, plugins, page-builder files) is in this state but is not listed here.', '%s more images from other folders (themes, plugins, page-builder files) are in this state but are not listed here.', $map[ $status ], 'ehowme-image-optimizer' ),
+				_n( '%s more image from other folders (themes, plugins, page-builder files) is in this state but is not listed here.', '%s more images from other folders (themes, plugins, page-builder files) are in this state but are not listed here.', $map[ $status ], 'ehm-image-optimizer' ),
 				number_format_i18n( $map[ $status ] )
 			);
 		}
@@ -275,7 +275,7 @@ class EHIO_Media {
 
 	private static function files_label( $converted, $total ) {
 		return $converted === $total
-			? sprintf( _n( '%d file', '%d files', $total, 'ehowme-image-optimizer' ), $total )
+			? sprintf( _n( '%d file', '%d files', $total, 'ehm-image-optimizer' ), $total )
 			: sprintf( '%d of %d files', $converted, $total );
 	}
 
@@ -357,10 +357,10 @@ class EHIO_Media {
 		$do    = sanitize_key( wp_unslash( $_GET['ehio_media'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
 		$count = isset( $_GET['ehio_count'] ) ? (int) $_GET['ehio_count'] : 0; // phpcs:ignore WordPress.Security.NonceVerification
 		if ( $do === 'exclude' ) {
-			$text = sprintf( _n( '%d image excluded. Its original is served from now on.', '%d images excluded. Their originals are served from now on.', $count, 'ehowme-image-optimizer' ), $count );
+			$text = sprintf( _n( '%d image excluded. Its original is served from now on.', '%d images excluded. Their originals are served from now on.', $count, 'ehm-image-optimizer' ), $count );
 		} elseif ( $do === 'reoptimize' ) {
 			$text = $count
-				? sprintf( _n( '%d image sent to the worker for conversion.', '%d images sent to the worker for conversion.', $count, 'ehowme-image-optimizer' ), $count )
+				? sprintf( _n( '%d image sent to the worker for conversion.', '%d images sent to the worker for conversion.', $count, 'ehm-image-optimizer' ), $count )
 				: 'Nothing to convert: the selected files are not JPEG, PNG or WebP.';
 		} else {
 			return;

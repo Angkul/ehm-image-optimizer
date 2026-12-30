@@ -9,7 +9,7 @@
  * Author:            eHowMe
  * Author URI:        https://www.ehowme.com/
  * License:           GPL-2.0-or-later
- * Text Domain:       ehowme-image-optimizer
+ * Text Domain:       ehm-image-optimizer
  */
 
 defined( 'ABSPATH' ) || exit;

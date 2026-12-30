@@ -178,20 +178,19 @@ wp ehio config --formats=avif,webp --quality-webp=80 --quality-avif=50
 Updates come from GitHub Releases (https://github.com/Angkul/ehm-image-optimizer).
 WordPress shows them on Dashboard > Updates and Plugins; visiting Dashboard > Updates checks right away.
 
-To release: raise the version in ehowme-image-optimizer.php (header and EHIO_VERSION) and
+To release: raise the version in ehm-image-optimizer.php (header and EHIO_VERSION) and
 "Stable tag" here, add a changelog entry, commit, then push a tag with the same number:
 
     git tag v1.1.2 && git push origin main --tags
 
-The GitHub Action builds ehm-image-optimizer.zip and attaches it to the release, with a copy
-under the old name ehowme-image-optimizer.zip: sites on 1.1.1 or older and the worker
-dashboard look for that name.
+The GitHub Action builds ehm-image-optimizer.zip and attaches it to the release.
 It refuses to build when the tag and the version numbers in the files disagree.
 
 == Changelog ==
 
 = 1.1.2 =
-* Renamed from eHowMe Image Optimizer to EHM Image Optimizer. Settings, the connection and converted images stay as they are, and so does the plugin folder. The download is now ehm-image-optimizer.zip.
+* Renamed from eHowMe Image Optimizer to EHM Image Optimizer. Settings, the connection and converted images stay as they are.
+* The plugin folder and the download are now called ehm-image-optimizer. Sites with the old folder (1.1.1 or older) do not get this version by themselves: deactivate the old plugin, remove its folder over FTP or the file manager, then install this one. Do not use "Delete" on the Plugins screen: it also removes the settings.
 * New banner with the new name, and links to the new manual address.
 
 = 1.1.1 =

@@ -17,8 +17,8 @@ jobs:
       - name: Check version numbers match the tag
         run: |
           TAG="${GITHUB_REF_NAME#v}"
-          HEADER=$(grep -m1 -E '^\s*\*\s*Version:' ehowme-image-optimizer.php | awk '{print $NF}')
-          CONSTANT=$(grep -m1 "define( 'EHIO_VERSION'" ehowme-image-optimizer.php | sed -E "s/.*'([0-9.]+)'.*/\1/")
+          HEADER=$(grep -m1 -E '^\s*\*\s*Version:' ehm-image-optimizer.php | awk '{print $NF}')
+          CONSTANT=$(grep -m1 "define( 'EHIO_VERSION'" ehm-image-optimizer.php | sed -E "s/.*'([0-9.]+)'.*/\1/")
           STABLE=$(grep -m1 -E '^Stable tag:' readme.txt | awk '{print $NF}')
           echo "tag=$TAG header=$HEADER EHIO_VERSION=$CONSTANT stable=$STABLE"
           if [ "$TAG" != "$HEADER" ] || [ "$TAG" != "$CONSTANT" ] || [ "$TAG" != "$STABLE" ]; then
@@ -28,7 +28,7 @@ jobs:
 
       - name: Create plugin ZIP
         run: |
-          mkdir -p build/ehowme-image-optimizer
+          mkdir -p build/ehm-image-optimizer
           rsync -a --exclude='.git' \
                    --exclude='.github' \
                    --exclude='.gitignore' \
@@ -37,17 +37,12 @@ jobs:
                    --exclude='desktop.ini' \
                    --exclude='Thumbs.db' \
                    --exclude='.DS_Store' \
-                   ./ build/ehowme-image-optimizer/
-          # The folder inside keeps its old name: WordPress finds an installed plugin by it.
-          cd build && zip -qr ../ehm-image-optimizer.zip ehowme-image-optimizer
-          # Same file under the old name, for sites on 1.1.1 or older and the worker dashboard.
-          cp ../ehm-image-optimizer.zip ../ehowme-image-optimizer.zip
+                   ./ build/ehm-image-optimizer/
+          cd build && zip -qr ../ehm-image-optimizer.zip ehm-image-optimizer
           unzip -l ../ehm-image-optimizer.zip | tail -1
 
       - name: Upload ZIP to Release
         uses: softprops/action-gh-release@v2
         with:
-          files: |
-            ehm-image-optimizer.zip
-            ehowme-image-optimizer.zip
+          files: ehm-image-optimizer.zip
           generate_release_notes: true

@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 class EHIO_Updater {
 
 	const REPOSITORY = 'https://github.com/Angkul/ehm-image-optimizer/';
-	const SLUG       = 'ehowme-image-optimizer'; // The installed folder: not renamed with the plugin.
+	const SLUG       = 'ehm-image-optimizer';
 
 	public static function init() {
 		$library = EHIO_DIR . 'lib/plugin-update-checker/plugin-update-checker.php';
